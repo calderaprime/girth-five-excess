@@ -28,12 +28,12 @@
 A $k$-regular graph of girth $5$ has at least $k^2+1$ vertices, and its excess is the number of vertices beyond this Moore bound.
 We prove that the excess is unbounded. If $4k-3=s^2$ with $s\ge 17$, every $k$-regular graph of girth $5$ has excess $e$ with $12e^{3/2}+10e\ge s+15$, so $e$ is at least about $(k/36)^{1/3}$. For almost all $k$ the excess is at least $k^{1/3}/w(k)$, for any function $w$ that tends to infinity.
 The proof compares the numbers of positive and negative eigenvalues of $2A+I$, where $A$ is the adjacency matrix: their difference is an integer, but traces confine it to a short interval.
-The same idea with exact certificates gives new lower bounds for the order $n(k,5)$ of the smallest such graph for $k=10,11,12,14,15,17,19,20$, which we have verified in the proof assistant Lean.
+The same idea with exact certificates gives new lower bounds for the order $n(k,5)$ of the smallest such graph for $k=10,11,12,14,15,17,19,20$. The first theorem and these eight bounds have been verified in the proof assistant Lean.
 \end{abstract}
 
 \section{Introduction}
 
-Let $n(k,g)$ be the least number of vertices of a $k$-regular graph of girth $g$. For $g=5$, counting the vertices at distance at most $2$ from a vertex gives $n(k,5)\ge k^2+1$. For $k\ge 3$, Hoffman and Singleton~\cite{HS} proved that equality is possible only for $k=3$, $7$ and $57$; the case $k=57$ is still open. The \emph{excess} of a $k$-regular graph of girth $5$ on $n$ vertices is $e=n-k^2-1$.
+Let $n(k,g)$ be the least number of vertices of a $k$-regular graph of girth $g$; such graphs exist for all $k\ge2$ and $g\ge3$, by Erd\H{o}s and Sachs~\cite{ESa}. For $g=5$, counting the vertices at distance at most $2$ from a vertex gives $n(k,5)\ge k^2+1$. For $k\ge 3$, Hoffman and Singleton~\cite{HS} proved that equality is possible only for $k=3$, $7$ and $57$; the case $k=57$ is still open. The \emph{excess} of a $k$-regular graph of girth $5$ on $n$ vertices is $e=n-k^2-1$.
 
 Excess $1$ is impossible, by Brown~\cite{Brown}. Excess $2$ was excluded for many degrees by Kov\'acs~\cite{Kovacs} and by Eroh and Schwenk~\cite{ES} (as reported in the survey~\cite{EJ}), and recent preprints by Harper~\cite{Harper}, Mghirbi and Douglas~\cite{MD} and Choi~\cite{Choi} exclude it for every $k\ge 5$. For $k=8$, an exhaustive computer search by De la Cruz and Piza\~na~\cite{DP25,DP} gives $n(8,5)\ge 69$, that is, excess at least $4$. We know of no earlier exclusion of excess $3$ or more at girth $5$ for other degrees $k\ge 9$.
 
@@ -59,7 +59,7 @@ n(k,5)\ge 105,\,128,\,149,\,201,\,232,\,296,\,368,\,407\quad\text{for}\quad k=10
 respectively. Moreover, $n(57,5)=3250$ or $n(57,5)\ge 3260$.
 \end{theorem}
 
-The bounds for the eight small degrees are proved in Lean; see Section~\ref{sec:small}. Theorems~\ref{thm:square} and~\ref{thm:almost} are not formalized. They say nothing about individual degrees $k$ for which the quantity $x_k$ of Section~\ref{sec:almost} is very close to an integer.
+The bounds for the eight small degrees are proved in Lean; see Section~\ref{sec:small}. Theorem~\ref{thm:square}, including its last claim, is proved in Lean~4 with Mathlib as well, together with the consequence that for every $E$ there are arbitrarily large $k$ for which every $k$-regular graph of girth $5$ has excess at least $E$; that proof is a single file which depends only on Mathlib (\url{https://github.com/calderaprime/girth-five-excess}). Theorem~\ref{thm:almost} and the statement on $n(57,5)$ are not formalized. Theorem~\ref{thm:square} concerns only the degrees for which $4k-3$ is a square, and Theorem~\ref{thm:almost} says nothing about any individual degree. In particular, we do not prove that the excess tends to infinity with $k$: the argument fails when the quantity $x_k$ of Section~\ref{sec:almost} is very close to an integer. As excess $2$ is already excluded for $k\ge5$, Theorem~\ref{thm:square} gives new information from $s=39$, $k=381$ on, where it shows $e\ge4$.
 
 \section{Traces}\label{sec:traces}
 
@@ -92,7 +92,7 @@ Let $\tau=\tr(AQ^2)$. Then $0\le\tau\le e^{3/2}n$, and
 \begin{proof}
 We have $\tr A=\tr Q=0$, and $\tr(AQ)=0$ because $A$ and $Q$ have disjoint supports. Also $\tr(Q^2)=en$. Expanding $\tr(Q^j)$ and $\tr(MQ^j)$ for $j\le 2$ and removing the term of the all-ones vector gives the five sums.
 
-The number $\tau$ is the sum over all vertices $v$ of twice the number of edges of $G$ inside the set $N$ of the $e$ vertices at distance greater than $2$ from $v$. So $\tau\ge0$. Let $H$ be the graph induced on $N$. As $H$ has no triangle and no $4$-cycle, for every vertex $x$ of $H$ the neighbours of $x$ have no common neighbour other than $x$ and are not adjacent to each other, so $\sum_{y\sim x}d_H(y)\le e-1$. Summing over $x$ gives $\sum_y d_H(y)^2\le e(e-1)$, and by Cauchy--Schwarz $\sum_y d_H(y)\le e\sqrt{e-1}\le e^{3/2}$. Hence $\tau\le e^{3/2}n$.
+For $e=0$ we have $Q=0$ and $\tau=0$, so let $e\ge1$. The number $\tau$ is the sum over all vertices $v$ of twice the number of edges of $G$ inside the set $N$ of the $e$ vertices at distance greater than $2$ from $v$. So $\tau\ge0$. Let $H$ be the graph induced on $N$. As $H$ has no triangle and no $4$-cycle, for every vertex $x$ of $H$ the neighbours of $x$ have no common neighbour other than $x$ and are not adjacent to each other, so $\sum_{y\sim x}d_H(y)\le e-1$. Summing over $x$ gives $\sum_y d_H(y)^2\le e(e-1)$, and by Cauchy--Schwarz $\sum_y d_H(y)\le e\sqrt{e-1}\le e^{3/2}$. Hence $\tau\le e^{3/2}n$.
 \end{proof}
 
 \section{The signed count}
@@ -141,11 +141,15 @@ s\le sN\le-15+(1+h)\bigl(12e^{3/2}+8.65e\bigr).
 By \eqref{eq:assume}, $h\,(12e^{3/2}+8.65e)\le h\,(s+15)\le0.7\le0.35e$. Hence $s+15\le12e^{3/2}+9e$, which contradicts \eqref{eq:assume}. The last claim of the theorem follows from $s\sim2\sqrt k$. \qed
 
 \begin{remark}
+The Lean proof follows the same steps with three simplifications. It replaces $M$ by $M-\gamma J$ and $Q$ by $Q-\frac enJ$, where $\gamma=(r-s)/n$ is chosen such that the all-ones vector has the eigenvalue $s$; the relation becomes $M^2=s^2I-4Q$, the eigenvalue $u$ of the all-ones vector is $0$, and all $n$ eigenvalues can be treated alike. It replaces the series in Lemma~\ref{lem:count} by the identity $1-g(1-y^2)=(1-y)^3(8+9y+3y^2)/8$ for $y>0$. And it does not use that $e$ is even.
+\end{remark}
+
+\begin{remark}
 For $e=0$, equation \eqref{eq:N} reads $sN=-15$ for every odd $s$, so $s$ divides $15$ and $k\in\{3,7,57\}$ (or $k=1$). This is the theorem of Hoffman and Singleton in the case where $4k-3$ is a square. For $k=57$, that is $s=15$, one finds $N=-1$ and $D=209$.
 \end{remark}
 
 \begin{remark}
-Since $e$ is even, $D$ is odd and $N\equiv16-s^3+2s\pmod{32}$. So for $s$ in a fixed residue class modulo $32$, $N\ge\rho$ with $\rho\in\{1,3,\dots,31\}$ determined by $s$, and the constant improves: $e\ge(1-o(1))\,(\rho^2k/36)^{1/3}$.
+Since $e$ is even, $D$ is odd and $N\equiv16-s^3+2s\pmod{32}$. So for $s$ in a fixed residue class modulo $32$, $N\ge\rho$ with $\rho\in\{1,3,\dots,31\}$ determined by $s$, and the constant improves when $\rho>1$: $e\ge(1-o(1))\,(\rho^2k/36)^{1/3}$.
 \end{remark}
 
 \section{Proof of Theorem \ref{thm:almost}}\label{sec:almost}
@@ -194,6 +198,7 @@ The results were found, and the proofs, programs and this text were written, by 
 \bibitem{DP25} C.~M.~de la Cruz and M.~Piza\~na, New lower bounds for the order of cages, \emph{Procedia Comput. Sci.} 273 (2025) 479--484.
 \bibitem{DP} C.~M.~De la Cruz and M.~A.~Piza\~na, On cages and choosing with symmetries, \emph{Electron. J. Combin.} 33(1) (2026) \#P1.54.
 \bibitem{ES} L.~Eroh and A.~Schwenk, Cages of girth 5 and 7, \emph{Congr. Numer.} 138 (1999) 157--173.
+\bibitem{ESa} P.~Erd\H{o}s and H.~Sachs, Regul\"are Graphen gegebener Taillenweite mit minimaler Knotenzahl, \emph{Wiss. Z. Martin-Luther-Univ. Halle-Wittenberg Math.-Natur. Reihe} 12 (1963) 251--257.
 \bibitem{EJ} G.~Exoo and R.~Jajcay, Dynamic cage survey, \emph{Electron. J. Combin.} (2013), Dynamic Survey DS16.
 \bibitem{Garbe} F.~Garbe, An improved Moore bound for girths seven and eleven, arXiv:2611.26037, 2026.
 \bibitem{Harper} E.~M.~Harper, On the classification of odd-degree graphs of excess 2, Zenodo, 2026, doi:10.5281/zenodo.25405325.

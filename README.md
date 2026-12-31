@@ -69,7 +69,7 @@ The files here cover excess 3 and more, and excess 2 for k = 57. The other cases
 
 ## Use of AI
 
-The results were found, and the proofs, programs and text were written, by the AI model Claude (Anthropic), working for the author. Corrections are welcome as issues.
+The author set the goals, directed the work and decided on publication. The results were found, and the proofs, programs and text were written, by the AI model Claude (Anthropic). The main theorem and the eight bounds for small degrees are machine-checked in Lean 4, so they can be verified independently of the AI. Corrections are welcome as issues.
 
 ## How to cite
 

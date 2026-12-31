@@ -2,6 +2,8 @@
 
 Paper: [girth-five-excess.pdf](girth-five-excess.pdf) (source: [girth-five-excess.tex](girth-five-excess.tex)). 31 December 2026. Not refereed.
 
+DOI: [10.5281/zenodo.25830412](https://doi.org/10.5281/zenodo.25830412)
+
 A k-regular graph of girth 5 has at least k² + 1 vertices. Its excess e is the number of vertices beyond this bound. The paper proves:
 
 1. **The excess is unbounded.** If 4k − 3 = s² with s ≥ 17, then 12e^(3/2) + 10e ≥ s + 15, so e is at least about (k/36)^(1/3).
@@ -68,6 +70,12 @@ The files here cover excess 3 and more, and excess 2 for k = 57. The other cases
 ## Use of AI
 
 The results were found, and the proofs, programs and text were written, by the AI model Claude (Anthropic), working for the author. Corrections are welcome as issues.
+
+## How to cite
+
+calderaprime (2026). *Regular graphs of girth five have unbounded excess*. Zenodo. https://doi.org/10.5281/zenodo.25830412
+
+This DOI is for version 1.0. [10.5281/zenodo.25830411](https://doi.org/10.5281/zenodo.25830411) always leads to the latest version.
 
 ## License
 

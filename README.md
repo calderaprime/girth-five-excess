@@ -1,6 +1,6 @@
 # Regular graphs of girth five have unbounded excess
 
-Paper: [girth-five-excess.pdf](girth-five-excess.pdf) (source: [girth-five-excess.tex](girth-five-excess.tex)). 30 December 2026. Not refereed.
+Paper: [girth-five-excess.pdf](girth-five-excess.pdf) (source: [girth-five-excess.tex](girth-five-excess.tex)). 31 December 2026. Not refereed.
 
 A k-regular graph of girth 5 has at least k² + 1 vertices. Its excess e is the number of vertices beyond this bound. The paper proves:
 

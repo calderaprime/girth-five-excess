@@ -19,7 +19,7 @@
 
 \title{Regular graphs of girth five have unbounded excess}
 \author{calderaprime}
-\date{30 December 2026. Not refereed.}
+\date{31 December 2026. Not refereed.}
 
 \begin{document}
 \maketitle
@@ -37,7 +37,7 @@ Let $n(k,g)$ be the least number of vertices of a $k$-regular graph of girth $g$
 
 Excess $1$ is impossible, by Brown~\cite{Brown}. Excess $2$ was excluded for many degrees by Kov\'acs~\cite{Kovacs} and by Eroh and Schwenk~\cite{ES} (as reported in the survey~\cite{EJ}), and recent preprints by Harper~\cite{Harper}, Mghirbi and Douglas~\cite{MD} and Choi~\cite{Choi} exclude it for every $k\ge 5$. For $k=8$, an exhaustive computer search by De la Cruz and Piza\~na~\cite{DP25,DP} gives $n(8,5)\ge 69$, that is, excess at least $4$. We know of no earlier exclusion of excess $3$ or more at girth $5$ for other degrees $k\ge 9$.
 
-Biggs~\cite{Biggs} reports that Bollob\'as~\cite[p.~163]{Boll} suggested that the excess cannot be arbitrarily large. Biggs showed that it does tend to infinity with $k$ in restricted classes: for graphs with a perfect $1$-code, at every odd girth $g\ge 5$, and, at girth $5$, for graphs that are $t$-colourable with $t$ fixed. Without such a restriction, Garbe~\cite{Garbe} proved recently that the excess tends to infinity with $k$ for girths $7$ and $11$. He notes that for girth $5$ ``no polynomial suitable for our method exists''. We treat girth $5$ by a different argument.
+Biggs~\cite{Biggs} reports that Bollob\'as~\cite[p.~163]{Boll} suggested that the excess cannot be arbitrarily large. Biggs showed that it does tend to infinity with $k$ in restricted classes: for graphs with a perfect $1$-code, at every odd girth $g\ge 5$, and, at girth $5$, for graphs that are $t$-colourable with $t$ fixed. Without such a restriction, Garbe~\cite{Garbe} proved recently that the excess tends to infinity with $k$ for girths $7$ and $11$, and a repository by Davis and OpenAI Codex~\cite{Davis} gives proofs, reported there as verified in Lean but not refereed, that it does so for every other fixed girth $g\ge7$ except $8$ and $12$. Girth $5$ is not treated there. Garbe notes that for girth $5$ ``no polynomial suitable for our method exists''. We treat girth $5$ by a different argument.
 
 \begin{theorem}\label{thm:square}
 Let $s\ge 17$ be odd and $k=(s^2+3)/4$. The excess $e$ of every $k$-regular graph of girth $5$ satisfies
@@ -195,6 +195,7 @@ The results were found, and the proofs, programs and this text were written, by 
 \bibitem{Brown} W.~G.~Brown, On the non-existence of a type of regular graphs of girth 5, \emph{Canad. J. Math.} 19 (1967) 644--648.
 \bibitem{Choi} G.~Choi, Girth-five regular graphs of excess two do not exist in even degree $k\ge6$, Zenodo, 2026, doi:10.5281/zenodo.25570861.
 \bibitem{CG} J.~Conde and J.~Gimbert, On the existence of graphs of diameter two and defect two, \emph{Discrete Math.} 309 (2009) 3166--3172.
+\bibitem{Davis} C.~Davis and OpenAI Codex, Biggs and Ito's even-girth question and fixed-radius Moore bounds, in: \emph{Solved conjectures in combinatorics and number theory}, repository, December 2026, \url{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/moore-fixed-radius}.
 \bibitem{DP25} C.~M.~de la Cruz and M.~Piza\~na, New lower bounds for the order of cages, \emph{Procedia Comput. Sci.} 273 (2025) 479--484.
 \bibitem{DP} C.~M.~De la Cruz and M.~A.~Piza\~na, On cages and choosing with symmetries, \emph{Electron. J. Combin.} 33(1) (2026) \#P1.54.
 \bibitem{ES} L.~Eroh and A.~Schwenk, Cages of girth 5 and 7, \emph{Congr. Numer.} 138 (1999) 157--173.

@@ -68,3 +68,7 @@ The files here cover excess 3 and more, and excess 2 for k = 57. The other cases
 ## Use of AI
 
 The results were found, and the proofs, programs and text were written, by the AI model Claude (Anthropic), working for the author. Corrections are welcome as issues.
+
+## License
+
+Copyright 2026 calderaprime. The paper (`girth-five-excess.tex` and `girth-five-excess.pdf`) and this README are under the [Creative Commons Attribution 4.0 International license](LICENSE-CC-BY-4.0). Everything else (the Lean proof, the Python programs and the certificates) is under the [Apache License 2.0](LICENSE).

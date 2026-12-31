@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\tr}{tr}
+
+\title{Regular graphs of girth five have unbounded excess}
+\author{calderaprime}
+\date{30 December 2026. Not refereed.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A $k$-regular graph of girth $5$ has at least $k^2+1$ vertices, and its excess is the number of vertices beyond this Moore bound.
+We prove that the excess is unbounded. If $4k-3=s^2$ with $s\ge 17$, every $k$-regular graph of girth $5$ has excess $e$ with $12e^{3/2}+10e\ge s+15$, so $e$ is at least about $(k/36)^{1/3}$. For almost all $k$ the excess is at least $k^{1/3}/w(k)$, for any function $w$ that tends to infinity.
+The proof compares the numbers of positive and negative eigenvalues of $2A+I$, where $A$ is the adjacency matrix: their difference is an integer, but traces confine it to a short interval.
+The same idea with exact certificates gives new lower bounds for the order $n(k,5)$ of the smallest such graph for $k=10,11,12,14,15,17,19,20$, which we have verified in the proof assistant Lean.
+\end{abstract}
+
+\section{Introduction}
+
+Let $n(k,g)$ be the least number of vertices of a $k$-regular graph of girth $g$. For $g=5$, counting the vertices at distance at most $2$ from a vertex gives $n(k,5)\ge k^2+1$. For $k\ge 3$, Hoffman and Singleton~\cite{HS} proved that equality is possible only for $k=3$, $7$ and $57$; the case $k=57$ is still open. The \emph{excess} of a $k$-regular graph of girth $5$ on $n$ vertices is $e=n-k^2-1$.
+
+Excess $1$ is impossible, by Brown~\cite{Brown}. Excess $2$ was excluded for many degrees by Kov\'acs~\cite{Kovacs} and by Eroh and Schwenk~\cite{ES} (as reported in the survey~\cite{EJ}), and recent preprints by Harper~\cite{Harper}, Mghirbi and Douglas~\cite{MD} and Choi~\cite{Choi} exclude it for every $k\ge 5$. For $k=8$, an exhaustive computer search by De la Cruz and Piza\~na~\cite{DP25,DP} gives $n(8,5)\ge 69$, that is, excess at least $4$. We know of no earlier exclusion of excess $3$ or more at girth $5$ for other degrees $k\ge 9$.
+
+Biggs~\cite{Biggs} reports that Bollob\'as~\cite[p.~163]{Boll} suggested that the excess cannot be arbitrarily large. Biggs showed that it does tend to infinity with $k$ in restricted classes: for graphs with a perfect $1$-code, at every odd girth $g\ge 5$, and, at girth $5$, for graphs that are $t$-colourable with $t$ fixed. Without such a restriction, Garbe~\cite{Garbe} proved recently that the excess tends to infinity with $k$ for girths $7$ and $11$. He notes that for girth $5$ ``no polynomial suitable for our method exists''. We treat girth $5$ by a different argument.
+
+\begin{theorem}\label{thm:square}
+Let $s\ge 17$ be odd and $k=(s^2+3)/4$. The excess $e$ of every $k$-regular graph of girth $5$ satisfies
+\[
+12\,e^{3/2}+10\,e\ \ge\ s+15 .
+\]
+In particular $e\ge (1-o(1))\,(k/36)^{1/3}$ as $s\to\infty$.
+\end{theorem}
+
+\begin{theorem}\label{thm:almost}
+Let $w(k)\to\infty$. For all $k$ outside a set of density $0$, every $k$-regular graph of girth $5$ has excess at least $k^{1/3}/w(k)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:small}
+We have
+\[
+n(k,5)\ge 105,\,128,\,149,\,201,\,232,\,296,\,368,\,407\quad\text{for}\quad k=10,\,11,\,12,\,14,\,15,\,17,\,19,\,20,
+\]
+respectively. Moreover, $n(57,5)=3250$ or $n(57,5)\ge 3260$.
+\end{theorem}
+
+The bounds for the eight small degrees are proved in Lean; see Section~\ref{sec:small}. Theorems~\ref{thm:square} and~\ref{thm:almost} are not formalized. They say nothing about individual degrees $k$ for which the quantity $x_k$ of Section~\ref{sec:almost} is very close to an integer.
+
+\section{Traces}\label{sec:traces}
+
+Let $G$ be a $k$-regular graph of girth $5$ on $n=k^2+1+e$ vertices, $k\ge 3$, with adjacency matrix $A$. Let $J$ be the all-ones matrix and
+\[
+Q=J-A^2-A+(k-1)I .
+\]
+Since $G$ has no triangle and no $4$-cycle, $Q$ is the $0/1$ matrix of the pairs of vertices at distance greater than $2$. It is symmetric with zero diagonal and row sums $e$, it commutes with $A$ and $J$, and no pair is both adjacent and at distance greater than $2$. Put
+\[
+M=2A+I,\qquad r=2k+1,\qquad c=4k-3,\qquad\text{so that}\qquad M^2=cI+4J-4Q .
+\]
+Choose an orthogonal basis of common eigenvectors of $A$ and $Q$ that contains the all-ones vector. On that vector $M$ has the eigenvalue $r$ and $Q$ has the eigenvalue $e$. Let $\ell_i$ and $u_i$, $1\le i\le n-1$, be the eigenvalues of $M$ and $Q$ on the other vectors. Then
+\[
+\ell_i^2=c-4u_i,\qquad \abs{u_i}\le e .
+\]
+Suppose that $c>4e$. Then no $\ell_i$ is zero. Let $s_i=\pm1$ be the sign of $\ell_i$, and
+\[
+D=\sum_{i=1}^{n-1}s_i .
+\]
+This is an integer with $D\equiv n-1 \pmod 2$.
+
+\begin{lemma}\label{lem:traces}
+Let $\tau=\tr(AQ^2)$. Then $0\le\tau\le e^{3/2}n$, and
+\begin{gather*}
+\sum u_i=-e,\qquad \sum u_i^2=en-e^2,\\
+\sum\ell_i=n-r,\qquad \sum\ell_iu_i=-er,\qquad \sum\ell_iu_i^2=2\tau+en-e^2r .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+We have $\tr A=\tr Q=0$, and $\tr(AQ)=0$ because $A$ and $Q$ have disjoint supports. Also $\tr(Q^2)=en$. Expanding $\tr(Q^j)$ and $\tr(MQ^j)$ for $j\le 2$ and removing the term of the all-ones vector gives the five sums.
+
+The number $\tau$ is the sum over all vertices $v$ of twice the number of edges of $G$ inside the set $N$ of the $e$ vertices at distance greater than $2$ from $v$. So $\tau\ge0$. Let $H$ be the graph induced on $N$. As $H$ has no triangle and no $4$-cycle, for every vertex $x$ of $H$ the neighbours of $x$ have no common neighbour other than $x$ and are not adjacent to each other, so $\sum_{y\sim x}d_H(y)\le e-1$. Summing over $x$ gives $\sum_y d_H(y)^2\le e(e-1)$, and by Cauchy--Schwarz $\sum_y d_H(y)\le e\sqrt{e-1}\le e^{3/2}$. Hence $\tau\le e^{3/2}n$.
+\end{proof}
+
+\section{The signed count}
+
+\begin{lemma}\label{lem:count}
+If $40e\le c$, then
+\begin{equation}\label{eq:count}
+D=\frac1{\sqrt c}\left[\,n-r-\frac{2er}{c}+\frac{6}{c^2}\bigl(2\tau+en-e^2r\bigr)\right]+E,\qquad \abs{E}\le\frac{23.4\,e^2n}{c^3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\abs t<1$ write $(1-t)^{-1/2}=\sum_{j\ge0}C_jt^j$. Here $C_0=1$, $C_1=\frac12$, $C_2=\frac38$, $C_3=\frac5{16}$, and the $C_j$ are positive and decreasing. Let $g(t)=\sqrt{1-t}\,\bigl(1+\frac t2+\frac{3t^2}8\bigr)$. For $\abs t\le\frac1{10}$,
+\[
+\abs{1-g(t)}=\sqrt{1-t}\,\Bigl|\sum_{j\ge3}C_jt^j\Bigr|\le\sqrt{1.1}\cdot\frac5{16}\cdot\frac{\abs t^3}{0.9}\le0.365\,\abs t^3 .
+\]
+Apply this to $t_i=4u_i/c$, for which $\abs{t_i}\le 4e/c\le\frac1{10}$. Since $\ell_i=s_i\sqrt c\,\sqrt{1-t_i}$,
+\[
+s_i\,g(t_i)=\frac{\ell_i}{\sqrt c}\Bigl(1+\frac{2u_i}{c}+\frac{6u_i^2}{c^2}\Bigr).
+\]
+Summing over $i$ with Lemma~\ref{lem:traces} gives the main term. The error is at most $0.365\,(4/c)^3\sum\abs{u_i}^3$, and $\sum\abs{u_i}^3\le e\sum u_i^2\le e^2n$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:square}}
+
+Let $s\ge17$ be odd and $k=(s^2+3)/4$, so that $c=s^2$, $r=(s^2+5)/2$ and $16(n-r)=s^4-2s^2-15+16e$. As $s^2\equiv1\pmod 8$, $k$ is an odd integer. Then $n$ is even, and so is $e$. Suppose, for a contradiction, that
+\begin{equation}\label{eq:assume}
+12e^{3/2}+10e<s+15 .
+\end{equation}
+Then $40e<4s+60\le s^2$, so Lemma~\ref{lem:count} applies. Put $N=16D-(s^3-2s)$, which is an odd integer, and $1+h=16n/s^4$, so $h=(6s^2+25+16e)/s^4>0$. Multiplying \eqref{eq:count} by $16s$, the terms $\pm16e$ cancel, and
+\begin{equation}\label{eq:N}
+sN=-15-\frac{80e}{s^2}-\frac{48e^2(s^2+5)}{s^4}+6(1+h)\Bigl(\frac{2\tau}{n}+e\Bigr)+16sE,\qquad
+\abs{16sE}\le 23.4\,(1+h)\,\frac{e^2}{s}.
+\end{equation}
+
+If $e=0$, then $\tau=0$ and $E=0$, so $sN=-15$. This is impossible, since $s\ge17$ does not divide $15$. So $e\ge2$.
+
+By \eqref{eq:assume}, $e<\bigl((s+15)/12\bigr)^{2/3}$. For $s\ge17$ this gives $23.4\,e/s\le2.65$, and
+\[
+\frac{80}{s^2}+\frac{48e(s^2+5)}{s^4}\le 0.7,\qquad h\,(s+15)\le0.7,
+\]
+since each of these bounds decreases with $s$ and holds at $s=17$. As $\tau\ge0$, \eqref{eq:N} yields $sN\ge-15+(6-2.65-0.7)e>-15$, so $N>-1$. Since $N$ is odd, $N\ge1$. On the other hand $2\tau/n\le2e^{3/2}$, so
+\[
+s\le sN\le-15+(1+h)\bigl(12e^{3/2}+8.65e\bigr).
+\]
+By \eqref{eq:assume}, $h\,(12e^{3/2}+8.65e)\le h\,(s+15)\le0.7\le0.35e$. Hence $s+15\le12e^{3/2}+9e$, which contradicts \eqref{eq:assume}. The last claim of the theorem follows from $s\sim2\sqrt k$. \qed
+
+\begin{remark}
+For $e=0$, equation \eqref{eq:N} reads $sN=-15$ for every odd $s$, so $s$ divides $15$ and $k\in\{3,7,57\}$ (or $k=1$). This is the theorem of Hoffman and Singleton in the case where $4k-3$ is a square. For $k=57$, that is $s=15$, one finds $N=-1$ and $D=209$.
+\end{remark}
+
+\begin{remark}
+Since $e$ is even, $D$ is odd and $N\equiv16-s^3+2s\pmod{32}$. So for $s$ in a fixed residue class modulo $32$, $N\ge\rho$ with $\rho\in\{1,3,\dots,31\}$ determined by $s$, and the constant improves: $e\ge(1-o(1))\,(\rho^2k/36)^{1/3}$.
+\end{remark}
+
+\section{Proof of Theorem \ref{thm:almost}}\label{sec:almost}
+
+Let $c=4k-3$ and
+\[
+x_k=\frac{c^{3/2}-2c^{1/2}}{16}.
+\]
+We have $16(n-r)=c^2-2c-15+16e$ and $r=(c+5)/2$. In \eqref{eq:count} the terms of order $e/\sqrt c$ from $n-r$ and from $2er/c$ cancel. With $0\le\tau\le e^{3/2}n$ this leaves
+\[
+D=x_k+O\!\left(\frac{1+e^{3/2}}{\sqrt k}\right)\qquad\text{for }40e\le c .
+\]
+Let $\lVert x\rVert$ denote the distance from $x$ to the nearest integer. As $D$ is an integer, a graph with $e<k^{1/3}/w(k)$ forces $\lVert x_k\rVert\le C\,(k^{-1/2}+w(k)^{-3/2})$, which tends to $0$.
+
+The sequence $x_k$ is uniformly distributed modulo $1$. Indeed, $x_k=f(k)$ for a smooth function with $f''(t)\sim\frac38t^{-1/2}$, and van der Corput's second derivative estimate, applied to dyadic intervals, bounds $\sum_{k\le X}e^{2\pi imf(k)}$ by $O_m(X^{3/4})$ for every integer $m\ne0$. So for every $\delta\in(0,\frac12)$ the set of $k$ with $\lVert x_k\rVert\le\delta$ has density $2\delta$. Hence the set of $k$ for which such a graph exists has density $0$. \qed
+
+\section{Small degrees}\label{sec:small}
+
+For a given pair $(k,e)$ we replace the Taylor polynomial by the best one. Let $x_i=(\ell_i-1)/2$ be the eigenvalues of $A$ on the vectors orthogonal to the all-ones vector. They satisfy $u_i=k-1-x_i-x_i^2$ and lie in two short intervals, to the left and to the right of $-\frac12$. Let $p$ be the number of them in the right interval, so that $D=2p-(n-1)$. Besides the traces of Lemma~\ref{lem:traces} we use
+\[
+\sum u_i^3=\theta-e^3,\quad \sum x_iu_i^3=\psi-ke^3,\qquad \theta=\tr(Q^3)\ge0,\quad \psi=\tr(AQ^3)\ge0,\quad \tau+\theta\le(e^2-e)\,n .
+\]
+The last inequality holds because $A+Q$ is a $0/1$ matrix with zero diagonal and the off-diagonal entries of $Q^2$ in a row sum to $e^2-e$. For $e=4$ we also use $\tau\le6n$, since four vertices of a graph of girth $5$ span at most three edges.
+
+Let $P(x)=a(u)+x\,b(u)$ with $u=k-1-x-x^2$ and polynomials $a$, $b$ of degree at most $3$. If $P\le1$ on the right interval and $P\le0$ on the left one, then $\sum P(x_i)\le p$, and the left side is bounded below by the traces. A second polynomial bounds $p$ from above. For
+\[
+(k,e)=(10,3),\ (11,4),\ (12,3),\ (14,3),\ (15,4),\ (17,4),\ (19,4),\ (20,3),\ (20,4),\ (20,5)
+\]
+two such polynomials with rational coefficients, found by linear programming, put $p$ strictly between two consecutive integers. For $(k,e)=(10,3)$, for instance, $58<p<59$. Counting eigenvalues in intervals with exact certificates from linear programming was used by Sitjar~\cite{Sitjar} for graphs of diameter $3$ below the Moore bound.
+
+Smaller excesses, and orders that are impossible because $kn$ must be even, complete the proof of the eight bounds. For $k\ne12$, excess $2$ is excluded in the same way; for $k=12$ the method fails at excess $2$, and we use a separate proof along the lines of Conde and Gimbert~\cite{CG}. All eight bounds have been verified in Lean~4 with Mathlib; the proofs are in the registry Leaps in Bounds (\url{https://github.com/daniel-munro/leaps-in-bounds}, pull request 942).
+
+For $k=57$ similar certificates, checked in exact arithmetic by two programs but not in Lean, exclude excess $2$, $4$, $6$ and $8$. Odd excess is impossible, as $57n$ must be even. This proves the last statement of Theorem~\ref{thm:small}. Certificates for all these pairs, in a form that also uses $\tr(Q^4)$, and a checking program are at \url{https://github.com/calderaprime/girth-five-excess}.
+
+The method does not decide excess $3$ for $k=8$, $16$, $18$, or excess $4$ for $k=9$, $13$. For $k=8$, excess $3$ is excluded by the computer search of~\cite{DP25,DP}. It does not exclude the $(5,5)$-cages, with $30$ vertices, or the $(6,5)$-cage, with $40$ vertices, as it must not.
+
+\section*{Use of AI}
+The results were found, and the proofs, programs and this text were written, by the AI model Claude (Anthropic), working for the author.
+
+\begin{thebibliography}{99}\small
+\bibitem{Biggs} N.~Biggs, Girth, valency, and excess, \emph{Linear Algebra Appl.} 31 (1980) 55--59.
+\bibitem{Boll} B.~Bollob\'as, \emph{Extremal Graph Theory}, Academic Press, 1978.
+\bibitem{Brown} W.~G.~Brown, On the non-existence of a type of regular graphs of girth 5, \emph{Canad. J. Math.} 19 (1967) 644--648.
+\bibitem{Choi} G.~Choi, Girth-five regular graphs of excess two do not exist in even degree $k\ge6$, Zenodo, 2026, doi:10.5281/zenodo.25570861.
+\bibitem{CG} J.~Conde and J.~Gimbert, On the existence of graphs of diameter two and defect two, \emph{Discrete Math.} 309 (2009) 3166--3172.
+\bibitem{DP25} C.~M.~de la Cruz and M.~Piza\~na, New lower bounds for the order of cages, \emph{Procedia Comput. Sci.} 273 (2025) 479--484.
+\bibitem{DP} C.~M.~De la Cruz and M.~A.~Piza\~na, On cages and choosing with symmetries, \emph{Electron. J. Combin.} 33(1) (2026) \#P1.54.
+\bibitem{ES} L.~Eroh and A.~Schwenk, Cages of girth 5 and 7, \emph{Congr. Numer.} 138 (1999) 157--173.
+\bibitem{EJ} G.~Exoo and R.~Jajcay, Dynamic cage survey, \emph{Electron. J. Combin.} (2013), Dynamic Survey DS16.
+\bibitem{Garbe} F.~Garbe, An improved Moore bound for girths seven and eleven, arXiv:2611.26037, 2026.
+\bibitem{Harper} E.~M.~Harper, On the classification of odd-degree graphs of excess 2, Zenodo, 2026, doi:10.5281/zenodo.25405325.
+\bibitem{HS} A.~J.~Hoffman and R.~R.~Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960) 497--504.
+\bibitem{Kovacs} P.~Kov\'acs, The non-existence of certain regular graphs of girth 5, \emph{J. Combin. Theory Ser. B} 30 (1981) 282--284.
+\bibitem{MD} N.~Mghirbi and S.~Douglas, Graphs two vertices from the Moore bound for odd girth and diameter, Zenodo, 2026, doi:10.5281/zenodo.25543056.
+\bibitem{Sitjar} T.~N.~Sitjar, Graphs of diameter three close to the Moore bound: defects two to ten below Garbe's threshold, Zenodo, 2026, doi:10.5281/zenodo.25207252.
+\end{thebibliography}
+
+\end{document}
